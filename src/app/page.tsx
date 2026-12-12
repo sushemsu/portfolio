@@ -1,332 +1,191 @@
-import { Badge, Flex, Grid, GridItem, Timeline, Card, List } from "@chakra-ui/react";
-import { ElementCard } from "@/app/components/card/card";
+import type { ComponentType } from "react";
 import { SiTerraform } from "react-icons/si";
 import { FaGears } from "react-icons/fa6";
-import { FaPeopleArrows, FaLock, FaList } from "react-icons/fa";
-import { IoIosStats } from "react-icons/io";
+import { FaList, FaLock, FaPeopleArrows } from "react-icons/fa";
+import { IoIosPerson, IoIosStats } from "react-icons/io";
 import { GrCycle } from "react-icons/gr";
 import { AiOutlineCluster } from "react-icons/ai";
-import { IoIosPerson } from "react-icons/io";
+import clsx from "clsx";
+import { ElementCard, TechBadge } from "@/app/components/card/card";
+import {
+  CAPABILITIES,
+  PROFILE,
+  WORKFLOW_STEPS,
+  type CapabilityIconKey,
+} from "@/app/data/portfolio";
 
+const CAPABILITY_ICONS: Record<
+  CapabilityIconKey,
+  ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+> = {
+  terraform: SiTerraform,
+  orchestration: FaGears,
+  team: FaPeopleArrows,
+  observability: IoIosStats,
+  cicd: GrCycle,
+  security: FaLock,
+  architecture: AiOutlineCluster,
+};
 
-
-export default function About() {
-  const defaultColumn = 3;
+export default function AboutPage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen pb-20 sm:p-20 dark">
-      <Flex gap="32" direction="column" bgColor="gray.900" rounded="md" borderWidth="15px" shadow="lg" position="absolute" top="20px" w="1/2" maxW="2x1" minW="800px" padding="8" borderColor="gray.600/40">
-        <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start dark">
-          Nicholas Strange
-          <Grid templateColumns="repeat(3, 1fr)" gap="12">
-            <GridItem colSpan={defaultColumn}>
-              <ElementCard>
-                  <Card.Body gap="2" color="fg.muted">
-                <ElementCard.CardTitle><IoIosPerson />About Me</ElementCard.CardTitle>
-                <ElementCard.CardText>
-                  As a Senior DevOps Engineer, I specialize in building scalable, reliable, and secure systems that empower teams to deliver software with confidence.
-                  My approach focuses on automation, observability, and resilient architecture—ensuring that infrastructure and pipelines evolve in step with product growth and organizational needs.
-                </ElementCard.CardText>
-                  </Card.Body>
-              </ElementCard >
-            </GridItem>
-            <GridItem colSpan={defaultColumn}>
-              <ElementCard>
-                  <Card.Body gap="2" color="fg.muted">
-                <ElementCard.CardTitle><SiTerraform />Infrastructure as Code</ElementCard.CardTitle>
-                <ElementCard.CardText>
-                  I have hands-on experience with Infrastructure as Code (IaC) tools, including Terraform and AWS CloudFormation.
-                  My approach to writing infrastructure code emphasizes modularity, scalability, resilience, and idempotency—ensuring that environments are predictable, repeatable, and easy to manage.
-                  I follow best practices such as separating environments, using reusable modules, and integrating IaC with CI/CD pipelines for automated provisioning and updates.
-                  This helps reduce manual intervention, improve system reliability, and support rapid development cycles.
-                </ElementCard.CardText>
-                  </Card.Body>
-                  <ElementCard.CardFooter>
-                    Tools: <Badge colorPalette="purple">Terraform</Badge> <Badge colorPalette="orange">Cloud Formation</Badge>
-                  </ElementCard.CardFooter>
-              </ElementCard >
-            </GridItem>
-            <GridItem colSpan={defaultColumn}>
-              <ElementCard>
-                  <Card.Body gap="2" color="fg.muted">
-                <ElementCard.CardTitle><FaGears />Orchestration</ElementCard.CardTitle>
-                <ElementCard.CardText>
-                  Automation alone is not sufficient — I aim to orchestrate the entire software development lifecycle to minimize manual intervention and cognitive overhead.
-                  By embedding observability into the development process, I ensure that teams have real-time insights into system health, performance, and reliability.
-                  I advocate for proactive monitoring, structured logging, and traceability across services, so developers can focus on building features rather than firefighting.
-                </ElementCard.CardText>
-                  </Card.Body>
-              </ElementCard >
-            </GridItem>
-            <GridItem colSpan={defaultColumn}>
-              <ElementCard>
-                  <Card.Body gap="2" color="fg.muted">
-                <ElementCard.CardTitle><FaPeopleArrows /> Team Integration</ElementCard.CardTitle>
-                <ElementCard.CardText>
-                  DevOps should never exist in a silo or remain just a theoretical concept.
-                  I actively foster strong collaboration across development, security, and operations teams to ensure shared ownership of both the build and runtime environments.
-                  By being involved early in the design and planning stages, I help make more informed decisions that consider scalability, security, and maintainability from the start.
-                  This integrated approach leads to more robust systems, fewer downstream issues, and ultimately, a better experience for end users and stakeholders alike.
-                </ElementCard.CardText>
-                  </Card.Body>
-                  <ElementCard.CardFooter>
-                    Tools:
-                    <Badge colorPalette="blue">Jira</Badge>
-                    <Badge colorPalette="yellow">Trello</Badge>
-                    <Badge colorPalette="red">Service Now</Badge>
-                    <Badge colorPalette="teal">Teams</Badge>
-                    <Badge colorPalette="purple">Slack</Badge>
-                    <Badge colorPalette="cyan">Zoom</Badge>
-                  </ElementCard.CardFooter>
-              </ElementCard >
-            </GridItem>
-            <GridItem colSpan={defaultColumn}>
-              <ElementCard>
-                  <Card.Body gap="2" color="fg.muted">
-                <ElementCard.CardTitle><IoIosStats />Observability</ElementCard.CardTitle>
-                <ElementCard.CardText>
-                  I design and implement comprehensive observability frameworks that turn infrastructure and application behavior into actionable insight using the following:
-                  <List.Root ml="5">
-                    <List.Item>
-                   Develop alerting and SLO-based monitoring strategies to proactively detect performance regressions and reliability risks.
-                    </List.Item>
-                    <List.Item>
-                  Advocate for a data-driven operations culture, where teams use telemetry to improve system performance, resilience, and customer experience.
-                    </List.Item>
-                    <List.Item>
-                  Integrate observability into CI/CD workflows to enable early detection and faster remediation.
-                    </List.Item>
-                  </List.Root>
-                </ElementCard.CardText>
-                  </Card.Body>
-                  <ElementCard.CardFooter>
-                    Tools:
-                    <Badge colorPalette="purple">Datadog</Badge>
-                    <Badge colorPalette="orange">Prometheus</Badge>
-                    <Badge colorPalette="yellow">Grafana</Badge>
-                    <Badge colorPalette="blue">Elastic</Badge>
-                  </ElementCard.CardFooter>
-              </ElementCard >
-            </GridItem>
-            <GridItem colSpan={defaultColumn}>
-              <ElementCard>
-                  <Card.Body gap="2" color="fg.muted">
-                <ElementCard.CardTitle><GrCycle />CI/CD</ElementCard.CardTitle>
-                <ElementCard.CardText>
-                  I architect and maintain end-to-end CI/CD pipelines that enable teams to ship code securely and efficiently focusing on the following:
-                  <List.Root ml="5">
-                    <List.Item>
-                  Enforce quality gates through automated testing, static analysis, and vulnerability scanning.
-                    </List.Item>
-                    <List.Item>
-                  Implement progressive delivery strategies (blue/green, canary, feature flags) for safe, zero-downtime releases.
-                    </List.Item>
-                    <List.Item>
-                  Focus on pipeline reliability and feedback loops, ensuring developers receive fast, consistent feedback on every change.
-                    </List.Item>
-                  </List.Root>
-                </ElementCard.CardText>
-                  </Card.Body>
-                  <ElementCard.CardFooter>
-                    Tools:
-                    <Badge colorPalette="orange">Argo Suite</Badge>
-                    <Badge colorPalette="cyan">Gitlab-ci</Badge>
-                    <Badge colorPalette="blue">Jenkins</Badge>
-                    <Badge colorPalette="red">Github Actions</Badge>
-                    <Badge colorPalette="green">Concourse-CI</Badge>
-                  </ElementCard.CardFooter>
-              </ElementCard >
-            </GridItem>
-            <GridItem colSpan={defaultColumn}>
-              <ElementCard>
-                  <Card.Body gap="2" color="fg.muted">
-                <ElementCard.CardTitle><FaLock />Security</ElementCard.CardTitle>
-                <ElementCard.CardText>
-                  I embed security into every phase of development and operations—shifting left while maintaining a practical DevSecOps approach by using the following:
-                  <List.Root ml="5">
-                    <List.Item>
-                  Automate vulnerability scanning (containers, IaC, dependencies) and integrate findings into CI/CD.
-                    </List.Item>
-                  Manage secrets and identity securely using AWS IAM, HashiCorp Vault, and SSO integrations.
-                    <List.Item>
-                  Apply least privilege principles, network segmentation, and encryption by default.
-                    </List.Item>
-                    <List.Item>
-                  Collaborate with security teams to perform threat modeling, compliance checks, and incident response drills. 
-                    </List.Item>
-                    </List.Root>
-                </ElementCard.CardText>
-                  </Card.Body>
-                  <ElementCard.CardFooter>
-                    Tools:
-                    <Badge colorPalette="purple">SecScan</Badge>
-                    <Badge colorPalette="yellow">Crowdstrike Falcon</Badge>
-                    <Badge colorPalette="orange">AWS Inspector</Badge>
-                    <Badge colorPalette="blue">Sonar</Badge>
-                    <Badge colorPalette="green">Renovate</Badge>
-                  </ElementCard.CardFooter>
-              </ElementCard >
-            </GridItem>
-            <GridItem colSpan={defaultColumn}>
-              <ElementCard>
-                  <Card.Body gap="2" color="fg.muted">
-                <ElementCard.CardTitle><AiOutlineCluster />Architecture</ElementCard.CardTitle>
-                <ElementCard.CardText>
-                  I design and implement cloud-native infrastructure that balances scalability, cost, and maintainability with the following:
-                  <List.Root ml="5">
-                    <List.Item>
-                  Architect highly available systems using AWS, Kubernetes, and Terraform.
-                    </List.Item>
-                    <List.Item>
-                  Develop infrastructure as code (IaC) that is modular, version-controlled, and reviewable.
-                    </List.Item>
-                    <List.Item>
-                  Utilize microservice and event-driven architectures to support complex, distributed systems.
-                    </List.Item>
-                    <List.Item>
-                  Focus on resilience, scalability, and cost optimization, aligning infrastructure decisions with business objectives.
-                    </List.Item>
-                    <List.Item>
-                  Enable self-service and platform engineering to empower development teams while maintaining governance and standards. 
-                    </List.Item>
-                    </List.Root>
-                </ElementCard.CardText>
-                  </Card.Body>
-                  <ElementCard.CardFooter>
-                    Tools:
-                    <Badge colorPalette="purple">Miro</Badge>
-                    <Badge colorPalette="blue">Lucid</Badge>
-                    <Badge colorPalette="teal">Mind Map</Badge>
-                  </ElementCard.CardFooter>
-              </ElementCard >
-            </GridItem>
-            <GridItem colSpan={defaultColumn} >
-              <ElementCard>
-                  <Card.Body gap="2" color="fg.muted">
-                <ElementCard.CardTitle><FaList />Example New Project Workflow</ElementCard.CardTitle>
-                <ElementCard.CardText> {/* add timeline component here */}
+    <div className="space-y-10 sm:space-y-14 animate-fade-in">
+      {/* About Me Overview */}
+      <section aria-labelledby="about-heading">
+        <ElementCard className="p-6 sm:p-8 bg-gradient-to-br from-[#0e192b]/95 to-[#0a1322]/95">
+          <ElementCard.CardTitle>
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-400/25 text-sky-300 shrink-0">
+              <IoIosPerson className="w-5 h-5" aria-hidden="true" />
+            </span>
+            <span id="about-heading">About Me</span>
+          </ElementCard.CardTitle>
 
-                  <Timeline.Root size="lg" variant="outline">
-                    <Timeline.Item>
-                      <Timeline.Content flex="1" />
-                      <Timeline.Connector>
-                        <Timeline.Separator />
-                        <Timeline.Indicator />
-                      </Timeline.Connector>
-                      <Timeline.Content flex="1">
-                        <Timeline.Title>Hear of new product/software</Timeline.Title>
-                      </Timeline.Content>
-                    </Timeline.Item>
+          <ElementCard.CardText className="text-base sm:text-[16px] text-slate-200/95">
+            <p>{PROFILE.about}</p>
+          </ElementCard.CardText>
 
-                    <Timeline.Item>
-                      <Timeline.Content flex="1">
-                        <Timeline.Title>View website/examples and look at alternatives</Timeline.Title>
-                      </Timeline.Content>
-                      <Timeline.Connector>
-                        <Timeline.Separator />
-                        <Timeline.Indicator />
-                      </Timeline.Connector>
-                      <Timeline.Content flex="1" />
-                    </Timeline.Item>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            {PROFILE.stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-slate-800/90 bg-slate-950/45 px-4 py-3"
+              >
+                <div className="text-lg sm:text-xl font-bold font-mono text-sky-300 tracking-tight">
+                  {stat.value}
+                </div>
+                <div className="text-xs text-slate-400 mt-0.5">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </ElementCard>
+      </section>
 
-                    <Timeline.Item>
-                      <Timeline.Content flex="1" />
-                      <Timeline.Connector>
-                        <Timeline.Separator />
-                        <Timeline.Indicator />
-                      </Timeline.Connector>
-                      <Timeline.Content flex="1" >
-                        <Timeline.Title>Review if surface level product will be an upgrade/provide use</Timeline.Title>
-                      </Timeline.Content>
-                    </Timeline.Item>
-
-                    <Timeline.Item>
-                      <Timeline.Content flex="1">
-                        <Timeline.Title>Discuss with team idea to see benefits/drawbacks/costs and weigh alternatives or existing solution if there is one</Timeline.Title>
-                      </Timeline.Content>
-                      <Timeline.Connector>
-                        <Timeline.Separator />
-                        <Timeline.Indicator />
-                      </Timeline.Connector>
-                      <Timeline.Content flex="1" />
-                    </Timeline.Item>
-
-                    <Timeline.Item>
-                      <Timeline.Content flex="1" />
-                      <Timeline.Connector>
-                        <Timeline.Separator />
-                        <Timeline.Indicator />
-                      </Timeline.Connector>
-                      <Timeline.Content flex="1">
-                        <Timeline.Title>Submit idea and form a spike</Timeline.Title>
-                      </Timeline.Content>
-                    </Timeline.Item>
-
-                    <Timeline.Item>
-                      <Timeline.Content flex="1">
-                        <Timeline.Title>POC on local machine/lower environment(sandbox env)</Timeline.Title>
-                      </Timeline.Content>
-                      <Timeline.Connector>
-                        <Timeline.Separator />
-                        <Timeline.Indicator />
-                      </Timeline.Connector>
-                      <Timeline.Content flex="1" />
-                    </Timeline.Item>
-
-                    <Timeline.Item>
-                      <Timeline.Content flex="1" />
-                      <Timeline.Connector>
-                        <Timeline.Separator />
-                        <Timeline.Indicator />
-                      </Timeline.Connector>
-                      <Timeline.Content flex="1">
-                        <Timeline.Title>Test POC and have team members validate current deployment</Timeline.Title>
-                      </Timeline.Content>
-                    </Timeline.Item>
-
-                    <Timeline.Item>
-                      <Timeline.Content flex="1">
-                        <Timeline.Title>Determine with team(s) if the project should move forward</Timeline.Title>
-                      </Timeline.Content>
-                      <Timeline.Connector>
-                        <Timeline.Separator />
-                        <Timeline.Indicator />
-                      </Timeline.Connector>
-                      <Timeline.Content flex="1" />
-                    </Timeline.Item>
-
-                    <Timeline.Item>
-                      <Timeline.Content flex="1" />
-                      <Timeline.Connector>
-                        <Timeline.Separator />
-                        <Timeline.Indicator />
-                      </Timeline.Connector>
-                      <Timeline.Content flex="1">
-                        <Timeline.Title>If moving forward design a plan, architecture layout, costs</Timeline.Title>
-                      </Timeline.Content>
-                    </Timeline.Item>
-
-                    <Timeline.Item>
-                      <Timeline.Content flex="1">
-                        <Timeline.Title>Designate tasks for doucmentation, rollout, write up of backout plan
-</Timeline.Title>
-                      </Timeline.Content>
-                      <Timeline.Connector>
-                        <Timeline.Separator />
-                        <Timeline.Indicator />
-                      </Timeline.Connector>
-                      <Timeline.Content flex="1" />
-                    </Timeline.Item>
-
-                  </Timeline.Root>
-                </ElementCard.CardText>
-                  </Card.Body>
-              </ElementCard >
-            </GridItem>
-          </Grid>
-          <div className="flex gap-4 items-center flex-col sm:flex-row">
+      {/* Core Capabilities Grid */}
+      <section aria-labelledby="capabilities-heading" className="space-y-5">
+        <div className="flex items-end justify-between gap-4 px-1">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-widest text-sky-400">
+              Core Disciplines
+            </p>
+            <h2
+              id="capabilities-heading"
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50 mt-1"
+            >
+              How I Build &amp; Operate
+            </h2>
+          </div>
         </div>
-      </main>
-    </Flex>
-  </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          {CAPABILITIES.map((cap) => {
+            const Icon = CAPABILITY_ICONS[cap.icon];
+            return (
+              <ElementCard
+                key={cap.id}
+                className={clsx(cap.spanFull && "md:col-span-2")}
+              >
+                <ElementCard.CardTitle>
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-500/12 border border-blue-400/20 text-sky-300 shrink-0 group-hover:bg-blue-500/20 transition-colors">
+                    <Icon className="w-4 h-4" aria-hidden={true} />
+                  </span>
+                  <span>{cap.title}</span>
+                </ElementCard.CardTitle>
+
+                <ElementCard.CardText>
+                  <p>{cap.summary}</p>
+                  {cap.bullets && cap.bullets.length > 0 && (
+                    <ul className="space-y-2 pt-1">
+                      {cap.bullets.map((bullet, index) => (
+                        <li key={index} className="flex items-start gap-2.5">
+                          <span
+                            className="mt-2 h-1.5 w-1.5 rounded-full bg-blue-400/80 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </ElementCard.CardText>
+
+                {cap.tools && cap.tools.length > 0 && (
+                  <ElementCard.CardFooter>
+                    <span className="text-xs font-mono uppercase tracking-wider text-slate-400 mr-1">
+                      Tools
+                    </span>
+                    {cap.tools.map((tool) => (
+                      <TechBadge key={tool.name} tone={tool.tone}>
+                        {tool.name}
+                      </TechBadge>
+                    ))}
+                  </ElementCard.CardFooter>
+                )}
+              </ElementCard>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Example New Project Workflow Timeline */}
+      <section aria-labelledby="workflow-heading">
+        <ElementCard className="p-5 sm:p-8">
+          <div className="space-y-1.5">
+            <ElementCard.CardTitle>
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-400/25 text-sky-300 shrink-0">
+                <FaList className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <span id="workflow-heading">Example New Project Workflow</span>
+            </ElementCard.CardTitle>
+            <p className="text-sm text-slate-400 pl-12">
+              From initial discovery through architecture, validation, and safe production rollout.
+            </p>
+          </div>
+
+          <div className="relative mt-4 pt-2">
+            {/* Vertical rail: left-aligned on mobile, centered on md+ */}
+            <div
+              className="absolute top-3 bottom-3 left-[17px] md:left-1/2 md:-translate-x-1/2 w-px bg-gradient-to-b from-blue-400/60 via-sky-500/30 to-slate-800"
+              aria-hidden="true"
+            />
+
+            <ol className="space-y-4 sm:space-y-5">
+              {WORKFLOW_STEPS.map((item, idx) => {
+                const isRight = idx % 2 === 0;
+                return (
+                  <li
+                    key={item.step}
+                    className="relative grid grid-cols-[36px_1fr] md:grid-cols-[1fr_44px_1fr] items-start md:items-center gap-3.5 md:gap-5"
+                  >
+                    {/* Step node */}
+                    <div className="relative z-10 col-start-1 md:col-start-2 md:row-start-1 flex items-center justify-center">
+                      <span className="flex items-center justify-center w-9 h-9 rounded-full bg-[#0a1526] border border-blue-400/50 text-sky-300 font-mono text-xs font-semibold shadow-[0_0_16px_rgba(59,130,246,0.22)]">
+                        {String(item.step).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    {/* Step card — right of rail on mobile, alternating left/right on md+ */}
+                    <div
+                      className={clsx(
+                        "col-start-2 md:row-start-1",
+                        isRight ? "md:col-start-3" : "md:col-start-1"
+                      )}
+                    >
+                      <div className="rounded-xl border border-slate-800/90 bg-slate-950/55 px-4 py-3 transition-colors hover:border-blue-400/35">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-sky-400">
+                          {item.phase}
+                        </span>
+                        <p className="text-sm text-slate-200 mt-0.5 leading-snug">
+                          {item.title}
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </ElementCard>
+      </section>
+    </div>
   );
 }

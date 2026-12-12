@@ -1,48 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
-  --foreground: #000000;
+  color-scheme: dark;
+  --background: #070d18;
+  --surface: #0c1524;
+  --foreground: #f1f5f9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #b82929;
-    --foreground: #ffffff;
-  }
-}
-
-[data-theme='dark'] {
-  --background: black;
-  --foreground : white;
-}
-
-[data-theme='light'] {
-  --background: black;
-  --foreground : black;
-}
-
-.profile-pic-parent {
-	position: relative;
-	top: 120px;
-	left: 120px;
-}
-
-.profile-pic {
-	position: absolute;
-	top: 0;
-	left: 0;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  min-height: 100dvh;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle architectural grid overlay */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(96, 165, 250, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Ambient midnight slate & cobalt glow */
+.bg-ambient-glow {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.24), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 20%, rgba(56, 189, 248, 0.09), transparent 65%),
+    linear-gradient(180deg, #091324 0%, #070d18 45%, #050a14 100%);
+}
+
+/* Smooth GPU-composited entrance animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+/* Selection highlight */
+::selection {
+  background-color: rgba(59, 130, 246, 0.35);
+  color: #f8fafc;
 }

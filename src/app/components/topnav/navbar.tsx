@@ -1,38 +1,50 @@
 "use client";
-import { Button, HStack, Box } from "@chakra-ui/react"
-import { FaRegFolder } from "react-icons/fa6"
-import { CgProfile } from "react-icons/cg"
-import { usePathname } from 'next/navigation';
 
-const links = [ 
-  { name: 'About', href: '/', icon: CgProfile },
-  //{ name: 'Gallery', href: '/gallery', icon: LuFileStack }, // todo
-  { name: 'Experience', href: '/experience', icon: FaRegFolder },
-  //{ name: 'Live', href: '/live', icon: FaComputer }, // todo
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { CgProfile } from "react-icons/cg";
+import { FaRegFolder } from "react-icons/fa6";
+import clsx from "clsx";
+
+const links = [
+  { name: "About", href: "/", icon: CgProfile },
+  { name: "Experience", href: "/experience", icon: FaRegFolder },
 ];
 
-export function TopNavBar () {
-  const path = usePathname();
-  const buttonHeight = "3.25rem";
-  const buttonWidth = "8rem";
-  const borderRad = "3xl";
-  const buttonColor = "teal";
-  return (
-   // Container for side nav
-   <Box bgColor="gray.900/40" rounded="md" borderRadius={borderRad} borderWidth="1px" padding=".5rem" h="4.25rem" borderColor="gray.900/40">
-    <HStack direction="row" borderColor="gray.900/40">
-      {links.map((link) => {
-	const Icon = link.icon;
-	// iterate through buttons and if on active link change style 
-	return(
-      <Button key={link.href} colorPalette={buttonColor} variant={path === link.href ? "solid" :"outline"} h={buttonHeight} w={buttonWidth} borderRadius={borderRad} as="a" onClick={()=> { location.href=`${link.href}` } } borderColor="gray.900/40">
-	<Icon />
-         {link.name}
-      </Button>
-	);
-      })}
-    </HStack>
-   </Box>
-  )
-}
+export function TopNavBar() {
+  const pathname = usePathname();
 
+  return (
+    <div className="sticky top-3 z-40 flex justify-center py-2">
+      <nav
+        aria-label="Primary"
+        className="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-[#0a1322]/85 backdrop-blur-md border border-blue-400/20 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.85)]"
+      >
+        {links.map((link) => {
+          const Icon = link.icon;
+          const isActive =
+            link.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(link.href);
+
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isActive ? "page" : undefined}
+              className={clsx(
+                "inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[124px] sm:min-w-[144px] px-5 rounded-full text-sm font-medium transition-[background-color,color,box-shadow,transform] duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300",
+                isActive
+                  ? "bg-blue-600 text-white font-semibold shadow-[0_0_20px_rgba(37,99,235,0.4)]"
+                  : "text-slate-300 hover:text-white hover:bg-slate-800/75"
+              )}
+            >
+              <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{link.name}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
